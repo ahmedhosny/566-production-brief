@@ -6,23 +6,55 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.plot.ly; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; frame-src blob: about:; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <title>566 · Production Brief</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#142c41;font:15px system-ui}main{min-height:100dvh;display:grid;place-items:center;padding:20px}
-form{padding:clamp(22px,6vw,42px);width:min(430px,100%);background:white;border-radius:18px;box-shadow:0 10px 44px #193c5812}
-h1{font-size:26px;letter-spacing:-.8px;margin:22px 0 7px}p{color:#53697c;line-height:1.55;margin:4px 0 20px}label{font-size:14px;display:block}
-input,button{font:inherit;accent-color:#007964}input[type=password]{padding:12px;border:1px solid #b9c8d2;border-radius:8px;width:100%;margin:8px 0 14px}
-button{border:0;background:#057661;color:white;border-radius:8px;padding:12px;font-weight:600;cursor:pointer}
-form button{width:100%;margin-top:19px}button:disabled{opacity:.6}output{display:block;font-size:13px;margin-top:12px;color:#a4452a}
-[hidden]{display:none!important}aside{background:#10233c;color:#c4d9e8;display:flex;align-items:center;gap:8px;padding:6px 3%;height:48px;font-size:12px}
-aside button{font-size:12px;padding:8px 10px;white-space:nowrap}#status{margin-right:auto}iframe{display:block;border:0;width:100%;height:calc(100dvh - 48px)}
-aside{background:#f6f8f8;color:#56666b;height:40px}aside button{background:transparent;color:#345550;font-weight:500;padding:4px}iframe{height:calc(100dvh - 40px)}</style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f2f6f5;color:#142e31;font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:clamp(12px,4vw,32px);grid-template-columns:minmax(0,1fr)}
+form{padding:clamp(20px,6vw,38px);width:min(450px,100%);background:white;border:1px solid #dfe8e6;border-radius:20px;box-shadow:0 12px 48px #153d3510}
+header{display:flex;align-items:center;gap:12px}
+h1{font-size:clamp(21px,6vw,26px);letter-spacing:-.8px;line-height:1.1;margin:0}
+p{color:#52666b;line-height:1.5;margin:14px 0 20px}
+label{font-size:14px;display:block;font-weight:600}
+input,button{font:inherit;accent-color:#007964}
+input[type=password]{font-size:16px;font-weight:400;min-height:48px;padding:11px;border:1px solid #acbfbd;border-radius:9px;width:100%;margin:6px 0 15px}
+#setup{padding-top:14px;border-top:1px solid #e3ebe9}
+#setup p,details p{font-size:14px;margin:0 0 12px}
+a{color:#036c5a;text-underline-offset:3px;font-weight:600}
+:focus-visible{outline:3px solid #43aa9b;outline-offset:2px}
+.remember{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px}
+.remember input{height:20px;width:20px;margin:0;flex-shrink:0}
+button,summary{min-height:44px;cursor:pointer;touch-action:manipulation}
+button{border:0;background:#057661;color:white;border-radius:9px;padding:12px;font-weight:600}
+form button{width:100%;margin-top:8px;font-size:16px}button:disabled{opacity:.6}
+summary{color:#386962;font-size:14px;font-weight:600;line-height:44px}
+details{margin-top:12px;border-top:1px solid #e3ebe9}
+output{display:block;font-size:14px;margin-top:12px;color:#a43625}output:empty{display:none}
+section{height:100vh;height:100dvh;display:flex;flex-direction:column}
+aside{background:#f6f8f8;color:#56666b;display:flex;align-items:center;gap:4px;padding:0 3%;font-size:13px;line-height:1.25}
+aside button{background:transparent;color:#23574e;font-weight:600;padding:0 10px;white-space:nowrap}
+aside button:hover{background:#e6efec}
+#status{margin-right:auto}
+iframe{display:block;border:0;width:100%;min-height:0;flex:1;background:white}
+@media(max-width:450px){aside{font-size:12px;padding:0 9px 0 14px}aside button{padding:0 7px}header svg{width:36px;height:36px}}
+</style>
 <main><form>
-<svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#112942"/><path d="M12 31V21m10 10V12m10 19V17" stroke="#54e0bb" stroke-width="5"/></svg>
-<h1>566 · Production Brief</h1>
-<p>Enter your password to open the latest snapshot. Decryption happens on this device.</p>
+<header><svg aria-hidden="true" width="42" height="42" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#057661"/><path d="M11 31V21m7 10V12m8 19V17m7 14V9" stroke="white" stroke-linecap="round" stroke-width="3"/></svg>
+<h1>Production desk</h1></header>
+<p id="intro">Unlock the latest report on this device. Your password stays in this browser.</p>
+<div id="setup" hidden>
+<p>For a new browser, open <a id="onboard" target="_blank" rel="noopener noreferrer" href="https://github.com/ahmedhosny/scratchpad/blob/566-prod-brief-5f8c/TRL-566-prod-brief/dashboard/START.md">private setup on GitHub</a>. Copy the “Open your dashboard” link and paste it below.</p>
+<label>Private setup link<input type="password" id="link" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></label>
+</div>
 <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
-<label><input type="checkbox" id="remember"> Remember on this trusted device</label>
-<button id="unlock">Unlock dashboard</button><output id="error" role="status"></output>
+<label class="remember"><input type="checkbox" id="remember">Remember on this trusted device</label>
+<button id="unlock" type="submit">Unlock dashboard</button>
+<output id="error" role="status" aria-live="polite"></output>
+<details><summary>Opening on a phone?</summary>
+<p>Use the full Safari or Chrome app. In-app browsers can drop the private part of the link. Sign in to GitHub with access to the private repository, then copy the dashboard link from the setup page.</p>
+<p>Choose Remember to reopen this page in the same browser. Private browsing may clear saved access. Use Lock &amp; forget to remove it.</p>
+</details>
+<noscript>Enable JavaScript in Safari or Chrome to unlock this report.</noscript>
 </form></main>
-<section hidden><aside><span id="status"></span><button id="refresh">Refresh</button><button id="lock">Lock &amp; forget</button></aside><iframe title="Dashboard" sandbox="allow-scripts allow-downloads"></iframe></section>
-<script src="unlock.js"></script>
+<section hidden><aside><span id="status" role="status"></span><button id="refresh">Refresh</button><button id="lock">Lock &amp; forget</button></aside><iframe title="Dashboard" sandbox="allow-scripts allow-downloads"></iframe></section>
+<script src="unlock.js?v=2"></script>
 </html>
